@@ -34,3 +34,19 @@ def build_cnn(input_length=700, num_classes=256):
     model.add(layers.Dense(num_classes, activation='softmax'))
 
     return model
+
+def build_mlp(input_length=700, num_classes=256):
+    model = models.Sequential()
+
+   
+    model.add(layers.Input(shape=(input_length,)))
+    
+    
+    model.add(layers.Dense(200, activation='relu'))
+    model.add(layers.Dense(200, activation='relu'))
+    model.add(layers.Dense(200, activation='relu'))
+
+    
+    model.add(layers.Dense(num_classes, activation='softmax'))
+
+    return model
