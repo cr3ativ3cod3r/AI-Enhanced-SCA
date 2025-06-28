@@ -1,37 +1,21 @@
 import tensorflow as tf
 from tensorflow.keras import layers, models
 
-def build_cnn(input_length=700, num_classes=256):
+def build_cnn(input_shape=(700, 1), num_classes=256):
     model = models.Sequential()
 
-    # Input layer
-    model.add(layers.Input(shape=(input_length, 1)))
+    filters = [64, 128, 256, 512, 512]
 
-    # Block 1
-    model.add(layers.Conv1D(64, kernel_size=11, activation='relu', padding='same'))
-    model.add(layers.MaxPooling1D(pool_size=2))
+    model.add(layers.Input(shape=input_shape))
 
-    # Block 2
-    model.add(layers.Conv1D(128, kernel_size=11, activation='relu', padding='same'))
-    model.add(layers.MaxPooling1D(pool_size=2))
+    for f in filters:
+        model.add(layers.Conv1D(filters=f, kernel_size=11, padding='same', activation='relu'))
+        model.add(layers.AveragePooling1D())
 
-    # Block 3
-    model.add(layers.Conv1D(256, kernel_size=11, activation='relu', padding='same'))
-    model.add(layers.MaxPooling1D(pool_size=2))
-
-    # Block 4
-    model.add(layers.Conv1D(512, kernel_size=11, activation='relu', padding='same'))
-    model.add(layers.MaxPooling1D(pool_size=2))
-
-    # Flatten
     model.add(layers.Flatten())
-
-    # Fully connected layers
     model.add(layers.Dense(4096, activation='relu'))
     model.add(layers.Dense(4096, activation='relu'))
-
-    # Output layer
-    model.add(layers.Dense(num_classes, activation='softmax'))
+    model.add(layers.Dense(num_classes, activation='softmax'))  # Change if regression
 
     return model
 
